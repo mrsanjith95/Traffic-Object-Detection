@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Datasets (BDD100K and converted YOLO datasets)
+dataset/bdd100k/
+dataset/yolo/images/
+dataset/yolo/labels/
+dataset/yolo_v2/images/
+dataset/yolo_v2/labels/
+*.cache
+
+# Ultralytics runtime config & temp validation runs
+.ultralytics/
+runs/
+
+# Large model weights (host via GitHub Releases or Google Drive; track configs & evaluation curves)
+*.pt
+models/**/weights/*.pt
+
+# Temporary test outputs (preserve curated portfolio demo assets)
+outputs/*
+!outputs/demo/
+!outputs/demo/**
+
+# OS files
+.DS_Store
+Thumbs.db

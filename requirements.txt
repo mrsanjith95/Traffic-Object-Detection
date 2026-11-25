@@ -1,0 +1,19 @@
+# Real-Time Traffic Object Classification System
+# Requirements (CPU-compatible on Windows 11)
+
+# Core Deep Learning & Detection
+ultralytics>=8.3.0
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Computer Vision & Image Processing
+opencv-python>=4.9.0
+pillow>=10.0.0
+
+# Web Application & Interactive Dashboard
+streamlit>=1.35.0
+
+# Utilities & Data
+pyyaml>=6.0
+pandas>=2.0.0
+matplotlib>=3.8.0
