@@ -12,6 +12,8 @@ pillow>=10.0.0
 
 # Web Application & Interactive Dashboard
 streamlit>=1.35.0
+streamlit-webrtc>=0.47.0
+av>=10.0.0
 
 # Utilities & Data
 pyyaml>=6.0

@@ -14,6 +14,8 @@ dataset/yolo/images/
 dataset/yolo/labels/
 dataset/yolo_v2/images/
 dataset/yolo_v2/labels/
+dataset/yolo_v3/images/
+dataset/yolo_v3/labels/
 *.cache
 
 # Ultralytics runtime config & temp validation runs

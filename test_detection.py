@@ -23,8 +23,10 @@ def test_on_samples():
     out_dir = PROJECT_ROOT / "outputs"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    model_path = PROJECT_ROOT / "models" / "traffic_yolov8n" / "weights" / "best.pt"
-    detector = TrafficDetector(model_path=str(model_path), conf_thresh=0.25, iou_thresh=0.45)
+    v2_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v2" / "weights" / "best.pt"
+    v1_weights = PROJECT_ROOT / "models" / "traffic_yolov8n" / "weights" / "best.pt"
+    model_path = v2_weights if v2_weights.exists() else v1_weights
+    detector = TrafficDetector(model_path=str(model_path), conf_thresh=0.25, iou_thresh=0.45, two_wheeler_conf=0.20)
 
     sample_images = list(val_dir.glob("*.jpg"))[:5]
     if not sample_images:
@@ -85,8 +87,8 @@ def create_demo_video():
     print(f"Demo video saved to: {demo_video_path}")
 
     # Now run video detection test
-    model_path = PROJECT_ROOT / "models" / "traffic_yolov8n" / "weights" / "best.pt"
-    detector = TrafficDetector(model_path=str(model_path), conf_thresh=0.25)
+    model_path = v2_weights if v2_weights.exists() else v1_weights
+    detector = TrafficDetector(model_path=str(model_path), conf_thresh=0.25, two_wheeler_conf=0.20)
     annotated_video_path = out_dir / "traffic_demo_annotated.mp4"
 
     print("Processing demo video with TrafficDetector...")

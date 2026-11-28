@@ -33,7 +33,7 @@ def test_images():
     print("==================================================")
     FINAL_IMG_DIR.mkdir(parents=True, exist_ok=True)
 
-    detector = TrafficDetector(model_path=str(V2_WEIGHTS), conf_thresh=0.25, iou_thresh=0.45)
+    detector = TrafficDetector(model_path=str(V2_WEIGHTS), conf_thresh=0.25, iou_thresh=0.45, two_wheeler_conf=0.20)
 
     test_stems = [
         "b27098c3-c443b6e3",
@@ -89,7 +89,7 @@ def test_video():
     print("\n==================================================")
     print("  TASK 3: VIDEO DETECTION & DEMONSTRATION")
     print("==================================================")
-    detector = TrafficDetector(model_path=str(V2_WEIGHTS), conf_thresh=0.25, iou_thresh=0.45)
+    detector = TrafficDetector(model_path=str(V2_WEIGHTS), conf_thresh=0.25, iou_thresh=0.45, two_wheeler_conf=0.20)
 
     input_video = OUTPUTS_DIR / "traffic_demo.mp4"
     if not input_video.exists():
