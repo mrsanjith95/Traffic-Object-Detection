@@ -1,0 +1,11 @@
+path: C:/Users/admin/Traffic-Object-Detection/dataset/yolo_v7
+train: images/train
+val: images/val
+
+nc: 5
+names:
+  0: Human
+  1: Two-wheeler
+  2: Four-wheeler
+  3: Bus
+  4: Lorry

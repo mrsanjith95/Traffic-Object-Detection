@@ -160,7 +160,13 @@ st.markdown(
 V1_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n" / "weights" / "best.pt"
 V2_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v2" / "weights" / "best.pt"
 V3_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v3" / "weights" / "best.pt"
-DEFAULT_WEIGHTS = V3_WEIGHTS if V3_WEIGHTS.exists() else (V2_WEIGHTS if V2_WEIGHTS.exists() else V1_WEIGHTS)
+V4_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v4" / "weights" / "best.pt"
+V5_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v5" / "weights" / "best.pt"
+V6_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v6" / "weights" / "best.pt"
+DEFAULT_WEIGHTS = next(
+    (w for w in [V6_WEIGHTS, V5_WEIGHTS, V4_WEIGHTS, V3_WEIGHTS, V2_WEIGHTS, V1_WEIGHTS] if w.exists()),
+    V1_WEIGHTS,
+)
 
 
 @st.cache_resource
@@ -214,6 +220,12 @@ def render_sidebar():
 
         # Model Selection with explicit class structure labels
         available_models = {}
+        if V6_WEIGHTS.exists():
+            available_models["YOLOv8n V6 (5-Class: Human, 2W, 4W, Bus, Lorry)"] = str(V6_WEIGHTS)
+        if V5_WEIGHTS.exists():
+            available_models["YOLOv8n V5 (5-Class: Human, 2W, 4W, Bus, Lorry)"] = str(V5_WEIGHTS)
+        if V4_WEIGHTS.exists():
+            available_models["YOLOv8n V4 (5-Class: Human, 2W, 4W, Bus, Lorry)"] = str(V4_WEIGHTS)
         if V3_WEIGHTS.exists():
             available_models["YOLOv8n V3 (5-Class: Human, 2W, 4W, Bus, Lorry)"] = str(V3_WEIGHTS)
         if V2_WEIGHTS.exists():
@@ -772,11 +784,24 @@ def main():
         st.subheader("Training Metrics & Performance Analytics")
         model_choice = st.radio(
             "Select Model Metrics to View:",
-            ["V3 (5-Class Traffic Model: Human, 2W, 4W, Bus, Lorry)", "V2 (Legacy Class-Balanced 4-Class)", "V1 (Initial 4-Class Baseline)"],
+            [
+                "V6 (5-Class Traffic Model: Human, 2W, 4W, Bus, Lorry)",
+                "V5 (5-Class Traffic Model)",
+                "V4 (5-Class Traffic Model)",
+                "V3 (5-Class Traffic Model)",
+                "V2 (Legacy Class-Balanced 4-Class)",
+                "V1 (Initial 4-Class Baseline)",
+            ],
             horizontal=True,
         )
 
-        if "V3" in model_choice:
+        if "V6" in model_choice:
+            eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v6"
+        elif "V5" in model_choice:
+            eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v5"
+        elif "V4" in model_choice:
+            eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v4"
+        elif "V3" in model_choice:
             eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v3"
         elif "V2" in model_choice:
             eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v2"
