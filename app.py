@@ -163,8 +163,25 @@ V3_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v3" / "weights" / "best.
 V4_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v4" / "weights" / "best.pt"
 V5_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v5" / "weights" / "best.pt"
 V6_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v6" / "weights" / "best.pt"
+V7_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v7" / "weights" / "best.pt"
+V8_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v8" / "weights" / "best.pt"
+V9_WEIGHTS = PROJECT_ROOT / "models" / "traffic_yolov8n_v9" / "weights" / "best.pt"
 DEFAULT_WEIGHTS = next(
-    (w for w in [V6_WEIGHTS, V5_WEIGHTS, V4_WEIGHTS, V3_WEIGHTS, V2_WEIGHTS, V1_WEIGHTS] if w.exists()),
+    (
+        w
+        for w in [
+            V9_WEIGHTS,
+            V8_WEIGHTS,
+            V7_WEIGHTS,
+            V6_WEIGHTS,
+            V5_WEIGHTS,
+            V4_WEIGHTS,
+            V3_WEIGHTS,
+            V2_WEIGHTS,
+            V1_WEIGHTS,
+        ]
+        if w.exists()
+    ),
     V1_WEIGHTS,
 )
 
@@ -220,6 +237,12 @@ def render_sidebar():
 
         # Model Selection with explicit class structure labels
         available_models = {}
+        if V9_WEIGHTS.exists():
+            available_models["YOLOv8n V9 (Default - 5-Class: Human, 2W, 4W, Bus, Lorry)"] = str(V9_WEIGHTS)
+        if V8_WEIGHTS.exists():
+            available_models["YOLOv8n V8 (P2 - 5-Class: Human, 2W, 4W, Bus, Lorry)"] = str(V8_WEIGHTS)
+        if V7_WEIGHTS.exists():
+            available_models["YOLOv8n V7 (5-Class: Human, 2W, 4W, Bus, Lorry)"] = str(V7_WEIGHTS)
         if V6_WEIGHTS.exists():
             available_models["YOLOv8n V6 (5-Class: Human, 2W, 4W, Bus, Lorry)"] = str(V6_WEIGHTS)
         if V5_WEIGHTS.exists():
@@ -472,6 +495,11 @@ def main():
         lorry_conf=lorry_conf,
         other_conf=other_conf,
     )
+    if getattr(detector, "fallback_used", False):
+        st.warning(
+            f"Requested model weights '{getattr(detector, 'requested_model_path', model_path)}' were not found. "
+            "Fell back to base YOLOv8n weights."
+        )
 
     tab_image, tab_video, tab_webcam, tab_metrics = st.tabs([
         "📷 Image Detection",
@@ -785,6 +813,9 @@ def main():
         model_choice = st.radio(
             "Select Model Metrics to View:",
             [
+                "V9 (Default - 5-Class Traffic Model: Human, 2W, 4W, Bus, Lorry)",
+                "V8 (P2 - 5-Class Traffic Model)",
+                "V7 (5-Class Traffic Model)",
                 "V6 (5-Class Traffic Model: Human, 2W, 4W, Bus, Lorry)",
                 "V5 (5-Class Traffic Model)",
                 "V4 (5-Class Traffic Model)",
@@ -795,7 +826,13 @@ def main():
             horizontal=True,
         )
 
-        if "V6" in model_choice:
+        if "V9" in model_choice:
+            eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v9"
+        elif "V8" in model_choice:
+            eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v8"
+        elif "V7" in model_choice:
+            eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v7"
+        elif "V6" in model_choice:
             eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v6"
         elif "V5" in model_choice:
             eval_dir = PROJECT_ROOT / "models" / "traffic_yolov8n_v5"

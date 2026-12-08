@@ -1,0 +1,140 @@
+{
+  "v9": {
+    "weights": "C:\\Users\\admin\\Traffic-Object-Detection\\models\\traffic_yolov8n_v9\\weights\\best.pt",
+    "model_names": {
+      "0": "Human",
+      "1": "Two-wheeler",
+      "2": "Four-wheeler",
+      "3": "Bus",
+      "4": "Lorry"
+    },
+    "val_settings": {
+      "data": "C:\\Users\\admin\\Traffic-Object-Detection\\dataset\\yolo_v9\\data.yaml",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 8,
+      "workers": 0,
+      "device": "cpu",
+      "plots": true,
+      "save_json": false,
+      "verbose": false,
+      "name": "v9_640",
+      "exist_ok": true
+    },
+    "overall": {
+      "precision": 0.7211428559424451,
+      "recall": 0.45211232950278263,
+      "map50": 0.5283626199126135,
+      "map50_95": 0.31540288090370994
+    },
+    "per_class": {
+      "Human": {
+        "precision": 0.7821790225047552,
+        "recall": 0.3733829577953103,
+        "map50": 0.5147103690887931,
+        "map50_95": 0.24220390244002296
+      },
+      "Two-wheeler": {
+        "precision": 0.8250302904200671,
+        "recall": 0.4,
+        "map50": 0.44357131557482204,
+        "map50_95": 0.21921396555573547
+      },
+      "Four-wheeler": {
+        "precision": 0.8552645560313965,
+        "recall": 0.5712031558185404,
+        "map50": 0.6937556416252899,
+        "map50_95": 0.41214364635740053
+      },
+      "Bus": {
+        "precision": 0.5624703118498995,
+        "recall": 0.43956043956043955,
+        "map50": 0.483682946959027,
+        "map50_95": 0.34912796022213466
+      },
+      "Lorry": {
+        "precision": 0.5807700989061068,
+        "recall": 0.47641509433962265,
+        "map50": 0.5060928263151356,
+        "map50_95": 0.3543249299432564
+      }
+    },
+    "speed_ms": {
+      "preprocess": 2.7059716001385823,
+      "inference": 62.542674000258565,
+      "loss": 0.0003130001132376492,
+      "postprocess": 2.027610200282652
+    },
+    "total_ms_per_img": 67.27656880079303,
+    "wall_time_s": 49.91002939999453
+  },
+  "v10": {
+    "weights": "C:\\Users\\admin\\Traffic-Object-Detection\\models\\traffic_yolov8n_v10\\weights\\best.pt",
+    "model_names": {
+      "0": "Human",
+      "1": "Two-wheeler",
+      "2": "Four-wheeler",
+      "3": "Bus",
+      "4": "Lorry"
+    },
+    "val_settings": {
+      "data": "C:\\Users\\admin\\Traffic-Object-Detection\\dataset\\yolo_v9\\data.yaml",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 8,
+      "workers": 0,
+      "device": "cpu",
+      "plots": true,
+      "save_json": false,
+      "verbose": false,
+      "name": "v10_640",
+      "exist_ok": true
+    },
+    "overall": {
+      "precision": 0.6889707177065969,
+      "recall": 0.45687280255933826,
+      "map50": 0.5202034663936028,
+      "map50_95": 0.31179360504005305
+    },
+    "per_class": {
+      "Human": {
+        "precision": 0.7436070967949051,
+        "recall": 0.4184852374839538,
+        "map50": 0.5228171036582216,
+        "map50_95": 0.24880560847763236
+      },
+      "Two-wheeler": {
+        "precision": 0.774233857782942,
+        "recall": 0.38333333333333336,
+        "map50": 0.4124732566358278,
+        "map50_95": 0.21560849943696475
+      },
+      "Four-wheeler": {
+        "precision": 0.8324560664516699,
+        "recall": 0.5948717948717949,
+        "map50": 0.7017015061353118,
+        "map50_95": 0.4145378566606529
+      },
+      "Bus": {
+        "precision": 0.5731547785147566,
+        "recall": 0.43956043956043955,
+        "map50": 0.4978404604330312,
+        "map50_95": 0.35150851175527287
+      },
+      "Lorry": {
+        "precision": 0.5214017889887114,
+        "recall": 0.4481132075471698,
+        "map50": 0.4661850051056215,
+        "map50_95": 0.3285075488697425
+      }
+    },
+    "speed_ms": {
+      "preprocess": 2.6051252001780085,
+      "inference": 59.6774710000027,
+      "loss": 0.0002891999902203679,
+      "postprocess": 2.4024560000980273
+    },
+    "total_ms_per_img": 64.68534140026895,
+    "wall_time_s": 43.33728540001903
+  }
+}

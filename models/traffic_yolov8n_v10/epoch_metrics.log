@@ -1,0 +1,9 @@
+[V10 Epoch 1/8] duration=76.72m | P=64.82% R=41.17% mAP50=45.57% mAP50-95=27.56%
+[V10 Epoch 2/8] duration=64.80m | P=67.22% R=40.25% mAP50=45.93% mAP50-95=27.55%
+[V10 Epoch 3/8] duration=50.49m | P=63.33% R=41.33% mAP50=45.70% mAP50-95=27.62%
+[V10 Epoch 4/8] duration=51.68m | P=67.64% R=41.63% mAP50=46.08% mAP50-95=27.64%
+[V10 Epoch 5/8] duration=51.58m | P=69.48% R=40.57% mAP50=46.30% mAP50-95=27.71%
+[V10 Epoch 6/8] duration=47.12m | P=67.67% R=41.55% mAP50=46.38% mAP50-95=27.73%
+[V10 Epoch 7/8] duration=45.55m | P=66.07% R=40.57% mAP50=45.46% mAP50-95=27.26%
+[V10 Epoch 8/8] duration=49.82m | P=66.87% R=40.49% mAP50=45.82% mAP50-95=27.42%
+[V10 Epoch 9/8] duration=50.35m | P=67.47% R=41.56% mAP50=46.36% mAP50-95=27.75%

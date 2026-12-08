@@ -88,26 +88,46 @@ class TrafficDetector:
         if "other_conf" in kwargs and kwargs["other_conf"] is not None:
             other_conf = kwargs["other_conf"]
 
+        v9_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v9" / "weights" / "best.pt"
+        v8_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v8" / "weights" / "best.pt"
+        v7_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v7" / "weights" / "best.pt"
+        v6_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v6" / "weights" / "best.pt"
+        v5_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v5" / "weights" / "best.pt"
+        v4_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v4" / "weights" / "best.pt"
         v3_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v3" / "weights" / "best.pt"
         v2_weights = PROJECT_ROOT / "models" / "traffic_yolov8n_v2" / "weights" / "best.pt"
         v1_weights = PROJECT_ROOT / "models" / "traffic_yolov8n" / "weights" / "best.pt"
 
         if model_path is None:
-            if v3_weights.exists():
-                target_path = v3_weights
-            elif v2_weights.exists():
-                target_path = v2_weights
-            elif v1_weights.exists():
-                target_path = v1_weights
-            else:
-                target_path = "yolov8n.pt"
+            target_path = next(
+                (
+                    w
+                    for w in [
+                        v9_weights,
+                        v8_weights,
+                        v7_weights,
+                        v6_weights,
+                        v5_weights,
+                        v4_weights,
+                        v3_weights,
+                        v2_weights,
+                        v1_weights,
+                    ]
+                    if w.exists()
+                ),
+                "yolov8n.pt",
+            )
         else:
             target_path = Path(model_path)
+
+        self.requested_model_path = str(target_path)
+        self.fallback_used = False
 
         if isinstance(target_path, Path) and not target_path.exists():
             print(f"Warning: Model weights '{target_path}' not found. Falling back to 'yolov8n.pt'")
             self.model = YOLO("yolov8n.pt")
             self.model_path = Path("yolov8n.pt")
+            self.fallback_used = True
         else:
             self.model = YOLO(str(target_path))
             self.model_path = Path(target_path)
@@ -443,7 +463,7 @@ class TrafficDetector:
 
             if counts:
                 y_offset = 78
-                for cid, name in TARGET_CLASSES.items():
+                for cid, name in self.classes.items():
                     color = CLASS_COLORS.get(cid, (255, 255, 255))
                     cnt = counts.get(name, 0)
                     cv2.circle(annotated, (25, y_offset - 4), 4, color, -1)
@@ -471,7 +491,7 @@ class TrafficDetector:
             writer = cv2.VideoWriter(str(output_path), fourcc, fps_in, (width, height))
 
         frame_idx = 0
-        total_counts = {name: 0 for name in TARGET_CLASSES.values()}
+        total_counts = {name: 0 for name in self.classes.values()}
 
         try:
             while cap.isOpened():
