@@ -286,5 +286,18 @@ Curated outputs are stored in `outputs/demo/`:
 
 ---
 
+## 👤 About Me
+
+**Sanjith K S**  
+I am currently pursuing my **Master of Computer Applications (MCA)** at **NMAM Institute of Technology (NMAMIT), Nitte**, after completing my **Bachelor of Computer Applications (BCA)** at **Sacred Heart College**.
+
+I am interested in software development, **Java** programming, **Artificial Intelligence**, **Machine Learning**, and emerging technologies, with a focus on building practical software applications and solving real-world problems.
+
+- **Strongest Programming Language:** Java (with basic knowledge of Python, C, and C#)
+- **GitHub:** [github.com/mrsanjith95](https://github.com/mrsanjith95)
+- **LinkedIn:** [linkedin.com/in/sanjith-k-s-77b958325](https://linkedin.com/in/sanjith-k-s-77b958325)
+
+---
+
 ## 📜 License
 This project is open-source under the [MIT License](LICENSE).
